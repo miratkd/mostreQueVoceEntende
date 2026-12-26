@@ -1,0 +1,20 @@
+{
+  "name": "mostreQueVoceEntende",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "nitro": "^3.0.26122300",
+    "nuxt": "^5.0.0-alpha.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6",
+    "zod": "^4.6.7"
+  }
+}
