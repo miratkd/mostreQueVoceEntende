@@ -24,59 +24,21 @@
 </template>
 
 <script setup lang="ts">
-import { GoogleGenAI } from '@google/genai';
-import * as z from "zod";
-
-const triviaJsonSchema:any = {
-  type: "array",
-  items: {
-    type: "object",
-    properties: {
-      question: { type: "string", description: "The trivia question." },
-      right_answer: { type: "string", description: "The correct answer to the trivia question." },
-      wrong_answers: {
-        type: "array",
-        items: { type: "string" },
-        description: "A list of incorrect answers to the trivia question."
-      }
-    },
-    required: ["question", "right_answer", "wrong_answers"]
-  }
-}
+import axios from 'axios';
 
 const subject = ref('');
 const loading = ref(false);
 const questions = ref<any[]>([]);
-const config = useRuntimeConfig()
 
 
-const showVariable = () => {
-  console.log(config.public.test);
-  
-}
   const handleClick = async () => {
-    console.log('Button clicked')
-    loading.value = true;
-    
-    const ai = new GoogleGenAI({ apiKey: config.public.test });
-    const prompt = `create a list of trivia questions with the following subject for my quiz game: ${subject.value}`;
-
-
-    const interaction = await ai.interactions.create({
-      model: 'gemini-3.1-flash-lite',
-      input: prompt,
-      response_format: {
-        type: "text",
-        mime_type: "application/json",
-        schema: triviaJsonSchema
-      },
-    });
-
-    const triviaSchema = z.fromJSONSchema(triviaJsonSchema);
-    const triviaQuestions = triviaSchema.parse(JSON.parse(interaction.output_text!));
-    console.log(triviaQuestions);
-    questions.value = triviaQuestions as any[];
-    loading.value = false;
+    axios.post('/api/create-questions', { subject: subject.value })
+      .then(response => {
+        questions.value = response.data;
+      })
+      .catch(error => {
+        console.error('Error fetching trivia questions:', error);
+      });
   }
 
 </script>
