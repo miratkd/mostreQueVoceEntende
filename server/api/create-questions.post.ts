@@ -3,8 +3,7 @@ import { GoogleGenAI } from '@google/genai';
 import * as z from "zod";
 
 export default defineHandler(async (event) => {
-const { geminiApiKey } = useRuntimeConfig()
-
+  const { geminiApiKey } = useRuntimeConfig()
 
   const triviaJsonSchema: any = {
     type: "array",
@@ -26,7 +25,6 @@ const { geminiApiKey } = useRuntimeConfig()
 
   const ai = new GoogleGenAI({ apiKey: geminiApiKey });
   const prompt = `create a list of trivia questions with the following subject for my quiz game: ${body.subject}`;
-
 
   const interaction = await ai.interactions.create({
     model: 'gemini-3.1-flash-lite',
