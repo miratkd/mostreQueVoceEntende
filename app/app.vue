@@ -4,6 +4,7 @@
     <label for="subject">Digite o assunto que você entende muito!:</label>
     <input type="text" placeholder="carros esportivos" v-model="subject" />
     <button @click="handleClick">vamos la!</button>
+    <p><button @click="showVariable">show variable</button></p>
     <p>
       <h1 v-if="loading">Carregando...</h1>
       <ul>
@@ -46,12 +47,16 @@ const triviaJsonSchema:any = {
 const subject = ref('');
 const loading = ref(false);
 const questions = ref<any[]>([]);
+const config = useRuntimeConfig()
 
 
+const showVariable = () => {
+  console.log(config.public.test);
+  
+}
   const handleClick = async () => {
     console.log('Button clicked')
     loading.value = true;
-    const config = useRuntimeConfig()
     
     const ai = new GoogleGenAI({ apiKey: config.public.test });
     const prompt = `create a list of trivia questions with the following subject for my quiz game: ${subject.value}`;
