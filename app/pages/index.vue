@@ -1,6 +1,5 @@
 <template>
-    <span>asd</span>
-    <nuxt-link to="/quiz">quiz</nuxt-link>
+  <Hero />
 </template>
 
 <script setup lang="ts">
