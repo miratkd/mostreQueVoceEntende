@@ -1,5 +1,6 @@
 <template>
-    <h1>Mostr que você é o Cara!</h1>
+    <span>asd</span>
+    <nuxt-link to="/quiz">quiz</nuxt-link>
 </template>
 
 <script setup lang="ts">
